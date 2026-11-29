@@ -3,12 +3,12 @@
 #   make -C tests
 # The test library is our own tiny testlib.c, built as an Android-style .so;
 # no game code is involved.
-CC ?= clang
+CC = clang
 SRC = ../src
 B = build
 CFLAGS = -O1 -g -Wall -Wextra -Wno-unused-parameter
 LIBF = --target=aarch64-linux-android29 -fPIC -O2 -fstack-protector-all -nostdlib -shared \
-       -fuse-ld=lld -Wl,-z,relro -Wl,-z,now -Wl,--allow-shlib-undefined -Wl,-z,undefs
+       -fuse-ld=lld -Wl,-z,relro -Wl,-z,now -Wl,--allow-shlib-undefined -Wl,-z,undefs -Wl,-z,max-page-size=16384
 
 LIBS = $(B)/testlib.so $(B)/testlib_aps2.so $(B)/testlib_relr.so $(B)/testlib_mixed.so
 
