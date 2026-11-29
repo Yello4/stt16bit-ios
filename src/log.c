@@ -18,7 +18,11 @@
 #include <unistd.h>
 #include <sys/time.h>
 #include <setjmp.h>
+#ifdef __APPLE__
+#include <sys/ucontext.h>
+#else
 #include <ucontext.h>
+#endif
 
 #include "log.h"
 
