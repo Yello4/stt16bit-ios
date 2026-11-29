@@ -75,7 +75,9 @@ The game needs something called **JIT** to run. StikDebug switches it on.
 ## Step 4 — Get the game (the APK) from Game Jolt
 
 The game is free, and you download it yourself from its official page.
-This app does **not** include the game.
+This app does **not** include the game, and nobody will send it to you:
+you must supply your own, legally obtained APK from the official page.
+STT16 releases are test **pre-releases** that contain only this loader code.
 
 1. In Safari, open **https://gamejolt.com/games/sonictripletrouble16bit/322794**
 2. Tap **Download** and pick the **Android** version (if there is a choice,
@@ -94,6 +96,9 @@ Pick **one** way:
 
 The first time, STT16 unpacks the game (a progress bar shows). This happens
 only once.
+
+Picked the wrong file? While STT16 waits for JIT, tap **Choose another APK**
+and pick the right one. STT16 unpacks it again.
 
 ## Step 6 — Turn on JIT and play
 

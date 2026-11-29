@@ -227,6 +227,7 @@ static void ui_quit(void) { log_printf("exiting after the game asked to quit"); 
   if (!apk_find(_docs.UTF8String, apk, sizeof(apk))) {
     _status.text = @"No game file yet.\nTap \"Choose APK\" and pick the Sonic Triple Trouble 16-Bit .apk you "
                    @"downloaded from Game Jolt.";
+    [_chooseButton setTitle:@"Choose APK" forState:UIControlStateNormal];
     _chooseButton.hidden = NO;
     _jitButton.hidden = YES;
     return;
@@ -322,7 +323,9 @@ static void progress_cb(void *ctx, int done, int total) {
   if (mode == JIT_NONE) {
     _status.text = [NSString stringWithFormat:@"Game files are ready. Waiting for JIT\u2026\n%s", why];
     _jitButton.hidden = NO;
-    _chooseButton.hidden = YES;
+    // keep Choose APK reachable so a wrong or broken APK can be replaced without reinstalling
+    [_chooseButton setTitle:@"Choose another APK" forState:UIControlStateNormal];
+    _chooseButton.hidden = NO;
     if (!_jitTimer)
       _jitTimer = [NSTimer scheduledTimerWithTimeInterval:1.0 target:self selector:@selector(pollJIT) userInfo:nil repeats:YES];
     if (!_jitAlertShown) { _jitAlertShown = YES; [self showJITAlert:[NSString stringWithUTF8String:why]]; }
