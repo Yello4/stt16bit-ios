@@ -40,15 +40,19 @@ $(B)/test_jni: test_jni.c tramp_stubs.c $(SRC)/jni_fake.c $(SRC)/log.c $(SRC)/aa
 $(B)/test_sles: test_sles.c $(SRC)/opensles.c $(SRC)/log.c | $(B)
 	$(CC) $(CFLAGS) -o $@ $^ -lm -lpthread
 
+$(B)/test_apk: test_apk.c $(SRC)/apk_extract.c $(SRC)/log.c ../third_party/miniz/miniz.c | $(B)
+	$(CC) -O1 -g -w -o $@ $^
+
 $(B)/test_bionic: test_bionic.c $(SRC)/bionic_compat.c | $(B)
 	$(CC) $(CFLAGS) -o $@ $^
 
-run: $(B)/test_abi $(B)/test_elf $(B)/test_bionic $(B)/test_jni $(B)/test_sles $(LIBS)
+run: $(B)/test_abi $(B)/test_elf $(B)/test_bionic $(B)/test_jni $(B)/test_sles $(B)/test_apk $(LIBS)
 	./$(B)/test_abi
 	cd $(B) && ./test_elf testlib.so testlib_aps2.so testlib_relr.so testlib_mixed.so
 	./$(B)/test_bionic
 	cd $(B) && ./test_jni
 	cd $(B) && ./test_sles
+	cd $(B) && ./test_apk
 
 clean:
 	rm -rf $(B)

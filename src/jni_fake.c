@@ -52,6 +52,8 @@ static char g_save_dir[1024] = ".";
 static char g_device_name[64] = "iPhone";
 
 void jni_set_paths(const char *save_dir) { snprintf(g_save_dir, sizeof(g_save_dir), "%s", save_dir); }
+static int g_screen_w = 1280, g_screen_h = 720;
+void jni_set_screen_size(int w, int h) { g_screen_w = w; g_screen_h = h; }
 void jni_set_device_name(const char *name) { snprintf(g_device_name, sizeof(g_device_name), "%s", name); }
 
 // local reference registry: things we create for the game are freed when it
@@ -210,6 +212,8 @@ static int64_t call_int(const FakeID *id, JArgs *a) {
     return 0;
   if (!strcmp(n, "isNetworkConnected") || !strcmp(n, "UsingGL2") || !strcmp(n, "initGLFuncs")) return 1;
   if (!strcmp(n, "getMinBufferSize")) return 4096;
+  if (!strcmp(n, "getGuiWidth") || !strcmp(n, "getScreenWidth") || !strcmp(n, "GetScreenWidth")) return g_screen_w;
+  if (!strcmp(n, "getGuiHeight") || !strcmp(n, "getScreenHeight") || !strcmp(n, "GetScreenHeight")) return g_screen_h;
   if (!strcmp(n, "write")) { (void)ja_obj(a); (void)ja_int(a); return ja_int(a); }
   if (!strcmp(n, "OsGetInfo")) {
     if (!jni_dsMapCreate || !jni_dsMapAddString || !jni_dsMapAddInt) { log_printf("JNI: OsGetInfo: ds_map helpers missing"); return -1; }

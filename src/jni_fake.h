@@ -17,6 +17,7 @@ extern void *jni_dsMapCreate, *jni_dsMapAddString, *jni_dsMapAddInt;
 void jni_init(void);
 void jni_set_paths(const char *save_dir);
 void jni_set_device_name(const char *name);
+void jni_set_screen_size(int w, int h);
 void *jni_make_string(const char *utf);
 void *jni_make_object(const char *label);
 void jni_delete_ref(void *ref);
