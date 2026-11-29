@@ -65,7 +65,7 @@ pre-release for tags named `ios-v*`.
 
 ## Credits
 
-- **BESK Entertainment** — [stt16bit_nx](https://gamejolt.com/games/sonictripletrouble16bit/322794),
+- **BESK Entertainment** — stt16bit_nx,
   the Nintendo Switch wrapper this port is based on (MIT).
 - **fgsfds** ([fgsfdsfgs](https://github.com/fgsfdsfgs)) for
   [max_nx](https://github.com/fgsfdsfgs/max_nx) and **NaGaa95** for
