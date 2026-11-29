@@ -1,0 +1,29 @@
+# --- Game files: NEVER commit these (copyrighted, user must supply them) ---
+*.apk
+*.so
+*.so.*
+assets/
+game.droid
+*.dat
+*.win
+*.ogg
+*.obb
+
+# --- Build output ---
+build/
+*.ipa
+*.o
+*.d
+*.dSYM/
+Payload/
+tests/build/
+
+# --- Local toolchains / SDKs ---
+toolchain/
+*.sdk/
+
+# --- macOS / editors ---
+.DS_Store
+*.xcuserstate
+.vscode/
+.idea/
