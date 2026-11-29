@@ -1,0 +1,83 @@
+name: build
+
+on:
+  push:
+    branches: ['**']
+    tags: ['ios-v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    name: Build STT16.ipa
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # build number = commit count
+
+      - name: Install ldid (adds get-task-allow; codesign is the fallback)
+        run: brew install ldid || true
+
+      - name: Version
+        id: ver
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/ios-v* ]]; then
+            echo "version=${GITHUB_REF#refs/tags/ios-v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=0.1.0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Syntax check
+        run: make check
+
+      - name: Build
+        run: make VERSION=${{ steps.ver.outputs.version }}
+
+      - name: Make sure no game files ended up in the IPA
+        run: |
+          if unzip -l build/STT16.ipa | grep -Ei '\.so$|\.apk$|game\.droid|assets/'; then
+            echo "game files found in the IPA" && exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: STT16.ipa
+          path: build/STT16.ipa
+          if-no-files-found: error
+
+  tests:
+    name: Host unit tests (Linux arm64)
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install clang + lld
+        run: sudo apt-get update && sudo apt-get install -y clang lld make
+      - name: Run tests
+        run: make -C tests
+
+  release:
+    name: Pre-release
+    if: startsWith(github.ref, 'refs/tags/ios-v')
+    needs: [ipa]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: STT16.ipa
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          prerelease: true
+          name: STT16 iOS ${{ github.ref_name }} (experimental)
+          files: dist/STT16.ipa
+          body: |
+            Experimental build of the STT16 iOS loader.
+            The game itself is NOT included: get the free Android APK from
+            https://gamejolt.com/games/sonictripletrouble16bit/322794
+            Install with SideStore, enable JIT with StikDebug, see docs/iOS-GUIDE.md.
